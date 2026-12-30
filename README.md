@@ -1,165 +1,112 @@
-# WasteNet ♻️  
-### AI-Powered Waste Classification & Recycling Assistance System
+﻿<div align="center">
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python)
-![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-red?style=for-the-badge&logo=pytorch)
-![Flask](https://img.shields.io/badge/Flask-Backend-black?style=for-the-badge&logo=flask)
-![Accuracy](https://img.shields.io/badge/Accuracy-95.15%25-brightgreen?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+# WasteNet — Environmental Waste Classification
 
-> Deep Learning waste classification system capable of detecting and classifying waste images into **6 categories** in real time using multiple neural network architectures, transfer learning, and transformer-based vision models.
+### Deep learning waste classification and recycling assistance system achieving 95.15% accuracy across 6 waste categories using Vision Transformers
 
----
+[![Python](https://img.shields.io/badge/Python-3.10%2B-22D3EE?style=for-the-badge&logo=python&logoColor=F4F7FF&labelColor=060B16)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-3B82F6?style=for-the-badge&logo=pytorch&logoColor=F4F7FF&labelColor=060B16)](https://pytorch.org/)
+[![Accuracy](https://img.shields.io/badge/Best%20Accuracy-95.15%25-10B981?style=for-the-badge&labelColor=060B16)](#model-benchmarks)
+[![Flask](https://img.shields.io/badge/Flask-Backend%20API-8B5CF6?style=for-the-badge&logo=flask&logoColor=F4F7FF&labelColor=060B16)](https://flask.palletsprojects.com/)
 
-# 📌 Project Overview
+[Overview](#overview) · [Features](#features) · [Model Benchmarks](#model-benchmarks) · [Architecture](#architecture) · [Getting Started](#getting-started) · [Tech Stack](#tech-stack)
 
-WasteNet is a university Deep Learning & Computer Vision project focused on solving a real-world environmental problem through AI.
-
-The system classifies waste images into recyclable categories to support:
-
-- Smart waste management
-- Recycling assistance
-- Environmental sustainability
-- AI-based waste sorting systems
-
-The project progressively explores **5 deep learning architectures** — from a custom CNN baseline to advanced transformer-based models.
-
-### 🏆 Best Model
-
-| Model | Accuracy | F1 Score |
-|---|---|---|
-| ViT-Small | **95.15%** | **0.9516** |
+</div>
 
 ---
 
-# 🗂 Waste Classes
+## Overview
 
-The model classifies images into the following categories:
+**WasteNet** is a university Deep Learning & Computer Vision project tackling real-world waste sorting and recycling assistance. It progressively trains and benchmarks **5 neural network architectures**—from a custom CNN baseline to transfer learning and Vision Transformers—classifying waste images into **6 recyclable categories**:
 
-- ♻️ Plastic
-- 📄 Paper
-- 🔩 Metal
-- 🍾 Glass
-- 🍌 Organic Waste
-- 💻 E-Waste
+- **Plastic** · **Paper** · **Metal** · **Glass** · **Organic Waste** · **E-Waste**
 
 ---
 
-# 🧠 Models Used
+## Features
 
-| Model | Accuracy | Strategy |
-|---|---|---|
-| Baseline CNN | 50.24% | Built from scratch |
-| Improved CNN | 61.65% | BatchNorm + Residual Blocks |
-| EfficientNet-B0 | 94.42% | Transfer Learning |
-| ViT-Small ⭐ BEST | **95.15%** | Vision Transformer |
-| Hybrid CNN-Attention | 40.53% | ResNet50 + CBAM |
+- **5-Architecture Study**: End-to-end experiments spanning data collection, preprocessing, baseline CNN, improved CNN, transfer learning, Vision Transformer, hybrid ablation, and final analysis report.
+- **Interactive Web Dashboard**: Upload waste images or run real-time camera detection with confidence score visualization and recycling guidance.
+- **Model Comparison**: Quantitative accuracy and F1-score comparison across all trained architectures.
 
 ---
 
-# 📂 Project Structure
+## Model Benchmarks
 
-```bash
-wastenet_project/
+| Model | Accuracy | F1 Score | Strategy |
+| :--- | :---: | :---: | :--- |
+| **ViT-Small (Best)** | **95.15%** | **0.9516** | Vision Transformer (`timm`) |
+| **EfficientNet-B0** | 94.42% | — | Transfer Learning |
+| **Improved CNN** | 61.65% | — | BatchNorm + Residual Blocks |
+| **Baseline CNN** | 50.24% | — | Built from scratch |
+| **Hybrid CNN-Attention** | 40.53% | — | ResNet50 + CBAM |
 
-├── notebooks
-│   ├── 01_data_collection.ipynb
-│   ├── 02_preprocessing.ipynb
-│   ├── 03_baseline_cnn.ipynb
-│   ├── 04_improved_cnn.ipynb
-│   ├── 05_transfer_learning.ipynb
-│   ├── 06_vision_transformer.ipynb
-│   ├── 07_hybrid_attention.ipynb
-│   └── 08_analysis_report.ipynb
-│
-└── dataset/
+---
+
+## Architecture
+
+```text
+Environmental-Waste-Classification/
+├── 01_data_collection.ipynb     # Dataset gathering & inspection
+├── 02_preprocessing.ipynb       # Cleaning, resizing & augmentation
+├── 03_baseline_cnn.ipynb        # Custom CNN baseline
+├── 04_improved_cnn.ipynb        # Residual blocks + BatchNorm
+├── 05_transfer_learning.ipynb   # EfficientNet-B0 transfer learning
+├── 06_vit.ipynb                 # Vision Transformer (ViT-Small, 95.15%)
+├── 07_hybrid_ablation.ipynb     # ResNet50 + CBAM ablation study
+├── 08_analysis_report.ipynb     # Final comparative analysis report
+├── data/                        # Dataset assets
+└── wastenet_project/
+    ├── app.py                   # Flask inference backend
+    └── waste_nn_dashboard.html  # Interactive web dashboard
 ```
 
 ---
 
-# 🚀 Quick Start
+## Tech Stack
 
-## 1️⃣ Clone Repository
-
-```bash
-git clone https://github.com/yourusername/WasteNet.git
-cd WasteNet
-```
-
----
-
-## 2️⃣ Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Deep Learning** | PyTorch + `timm` | Model training, transfer learning & ViT |
+| **Image Processing** | OpenCV | Preprocessing & camera capture |
+| **Backend API** | Flask | Serving real-time predictions |
+| **Frontend** | HTML / CSS / JavaScript | Interactive classification dashboard |
+| **Experimentation** | Jupyter Notebooks | Reproducible 8-stage pipeline |
 
 ---
 
-## 3️⃣ Run AI Backend
+## Getting Started
 
 ```bash
+# Clone repository
+git clone https://github.com/martinwassimx/Environmental-Waste-Classification.git
+cd Environmental-Waste-Classification
+
+# Run the Flask inference backend
+cd wastenet_project
 python app.py
 ```
 
----
-
-## 4️⃣ Start Dashboard Server
-
-Open another terminal:
+In a second terminal inside `wastenet_project/`, serve the dashboard:
 
 ```bash
 python -m http.server 8080
 ```
 
----
-
-## 5️⃣ Open Dashboard
-
-Open in browser:
-
-```bash
-http://127.0.0.1:8080/waste_nn_dashboard.html
-```
+Open [http://127.0.0.1:8080/waste_nn_dashboard.html](http://127.0.0.1:8080/waste_nn_dashboard.html) in your browser.
 
 ---
 
-# 📸 Dashboard Features
+## License
 
-- Upload waste images
-- Real-time camera detection
-- Confidence score visualization
-- Recycling recommendations
-- Model comparison dashboard
+Academic Deep Learning Project. All Rights Reserved © 2026 **Martin Wassim**.
 
 ---
 
-# ⚙️ Tech Stack
+<div align="center">
 
-| Technology | Usage |
-|---|---|
-| PyTorch | Deep Learning |
-| Flask | Backend API |
-| timm | Vision Transformer Models |
-| HTML/CSS/JS | Dashboard |
-| OpenCV | Image Processing |
+**[Portfolio](https://www.martinx.work/) · [GitHub](https://github.com/martinwassimx) · [LinkedIn](https://www.linkedin.com/in/martin-wassim/) · [Systemize EG](https://www.systemize-eg.tech/) · [Email](mailto:martinwassims@gmail.com)**
 
----
+<sub>Built & maintained by <b>Martin Wassim</b> · © 2026</sub>
 
-# 📈 Results
-
-| Metric | Best Score |
-|---|---|
-| Accuracy | 95.15% |
-| F1 Score | 0.9516 |
-| Best Model | ViT-Small |
-
----
-
-# 🌍 Real-World Applications
-
-- Smart recycling bins
-- Waste sorting systems
-- Environmental monitoring
-- AI recycling assistants
-
+</div>
